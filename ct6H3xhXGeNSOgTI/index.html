@@ -1113,6 +1113,43 @@ html[data-paleta=sitio] .hero-top{padding-top:132px}
 @media (prefers-reduced-motion:reduce){.vf,.vf-go i,html[data-paleta=sitio] .nav .nav-links{transition:none}}
 /* el botón va abajo para no tapar las caras, y por encima del velo */
 .video-stage .video-play{inset:75% 0 auto;margin:0 auto;translate:0 -50%;z-index:1}
+
+/* ===== Ajustes de laptop y de apariciones (dic 2026) ===== */
+/* Laptop (1081–1600 px): más aire a los lados y piezas más pequeñas, para que no se vea apretado */
+@media (min-width:1081px){
+  :root{--max:min(1240px,100vw - 240px)}
+  .wrap{width:var(--max)}
+  .review{width:var(--max)}
+  html[data-paleta=sitio] .nav-in{padding-inline:clamp(28px,4vw,64px)}
+  html[data-paleta=sitio] .hero-copy{width:min(1100px,100% - 160px)}
+}
+@media (min-width:1081px) and (max-width:1600px){
+  h2{font-size:clamp(1.9rem,3.3vw,2.8rem)}
+  html[data-paleta=sitio] .hero-copy h1{font-size:clamp(2.4rem,4.4vw,3.9rem)}
+  .hb{gap:12px}.hb li{padding:14px 18px}.hb strong{font-size:1.12rem}.hb span{font-size:.82rem}
+  /* tarjetas de perfil sobre el video: más pequeñas y sin tapar tanto */
+  .video-stage{width:min(880px,100% - 500px)}
+  .vf{width:216px;padding:15px;border-radius:20px}
+  .vf h3{font-size:1.05rem}
+  .vf p{margin:8px 0 12px;font-size:.78rem;line-height:1.45}
+  .vf-go{height:38px;font-size:.8rem;padding-left:14px}
+  .vf-go i{width:28px;height:28px;background-size:12px}
+  .vf-a{left:-160px}.vf-b{right:-160px}.vf-c{left:-125px;bottom:-30px}
+  .cf-list{height:clamp(320px,44svh,420px)}
+}
+
+/* Tarjetas de vidrio del panel (el “ticket”): salen de a poquito desde un lado del panel */
+@media (min-width:801px) and (prefers-reduced-motion:no-preference){
+  html[data-paleta=sitio] .tile-main .hv-glass{transition:opacity .9s var(--ease),translate 1.1s var(--ease)}
+  html[data-paleta=sitio] .tile-main .hv-left{translate:calc((1 - var(--hv,0)) * 90px) 0}
+  html[data-paleta=sitio] .tile-main .hv-right{translate:calc((1 - var(--hv,0)) * -90px) 0;transition-delay:.18s}
+}
+
+/* Apariciones más suaves: menos recorrido, más tiempo, y escalonadas */
+.reveal{transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:var(--rd,0ms)}
+.vcard.reveal{transform:translateY(18px) scale(.985);transition-duration:1.5s}
+.vcard.reveal.in{transform:none}
+.vtrack{scroll-behavior:smooth}
 /* =====================================================================
    SISTEMA · una sola escala para toda la página (dic 2026)
    Letra: 6 tamaños. h1 · h2 · h3 · entrada · texto · detalle.
@@ -1678,7 +1715,7 @@ html[data-paleta=sitio] .svcs h2{color:#fff}
 .cf-c[data-d="0"]>img{transform:scale(1.1);transition:transform 6s linear}
 .cf-ar{background:rgba(255,255,255,.12);color:#fff}.cf-ar:hover{background:rgba(255,255,255,.24)}
 /* cerrado: un mazo con las otras cuatro asomadas detrás; al llegar (.abre) se reparten */
-.cf-c{--k:0;--a:0;will-change:transform;transition:transform .95s cubic-bezier(.22,1,.36,1)}
+.cf-c{--k:0;--a:0;will-change:transform;transition:transform 1.5s cubic-bezier(.22,1,.36,1)}
 .cf-c[data-d="-1"]{--k:-1;--a:1}.cf-c[data-d="1"]{--k:1;--a:1}.cf-c[data-d="-2"]{--k:-2;--a:2}.cf-c[data-d="2"]{--k:2;--a:2}
 .cf-tx{transition:opacity .5s}
 .cf:not(.abre) .cf-c:not([data-d="0"]) .cf-tx{opacity:0}
@@ -1695,7 +1732,7 @@ html[data-paleta=sitio] .svcs h2{color:#fff}
 .cf-dots button::before{width:10px;height:10px;border-radius:10px;background:rgba(255,255,255,.3);transition:width .5s cubic-bezier(.22,1,.36,1),background-color .3s}
 .cf-dots button:hover::before{background-color:rgba(255,255,255,.6)}
 .cf-dots button[aria-current]::before{width:44px;background:linear-gradient(var(--accent),var(--accent)) 0/100% 100% no-repeat rgba(255,255,255,.3)}
-.cf.auto .cf-dots button[aria-current]::before{animation:cf-va 2.8s linear both}
+.cf.auto .cf-dots button[aria-current]::before{animation:cf-va 6.5s linear both}
 @keyframes cf-va{from{background-size:0 100%}to{background-size:100% 100%}}
 .svcs :focus-visible{outline-color:var(--accent)}
 
@@ -2292,72 +2329,92 @@ html[data-paleta=sitio] .hero-top .hs-alt a.btn-y:hover{background:var(--accent-
 
 /* Celular compacto: que quepan varias cosas y se lea rápido */
 @media (max-width:760px){
-  :root,html[data-paleta=sitio]{--sec:40px;--head:28px;--gap:10px;--r:16px;--r-in:10px;--t-lead:.9375rem;--t-body:.875rem;--t-small:.8125rem}
+  :root,html[data-paleta=sitio]{--sec:40px;--head:28px;--gap:10px;--r:16px;--r-in:10px;--t-lead:1.0625rem;--t-body:1rem;--t-small:.9375rem}
   section h2,.sec-head h2,.pact-h h2{font-size:1.55rem!important;line-height:1.12!important}
   .eyebrow{margin-bottom:6px}
   .sec-head{gap:8px!important;margin-bottom:18px!important}
-  .doc-sub,.flow-sub,.pact-h p{font-size:.875rem!important;line-height:1.5!important}
+  .doc-sub,.flow-sub,.pact-h p{font-size:1rem!important;line-height:1.5!important}
   .flow-sub{margin-top:8px!important}
   .doc-sub-h{margin-top:28px;margin-bottom:10px}
   .doc-sub-h h3,.dm-h2 h3{font-size:1.15rem}
   .doc-card,.doc-secs{padding:14px}
   .doc-card h3{font-size:1.02rem;margin-bottom:0}
   .dc-rows{gap:6px;margin-top:10px}
-  .dc-rows li{padding:9px 11px;gap:1px;font-size:.8125rem;line-height:1.4}
-  .dc-rows li b{font-size:.84rem}
-  /* listas cortas, de a dos */
-  .doc-cot .dc-rows,.doc-portal .dc-rows,.doc-con,.doc-reglas,.doc-men ul,.doc-fix,.dc-swap{grid-template-columns:1fr 1fr!important}
+  .dc-rows li{padding:12px 14px;gap:3px;font-size:0.9375rem;line-height:1.5}
+  .dc-rows li b{font-size:0.9375rem}
+  .dc-swap{grid-template-columns:1fr 1fr!important}
   .ct-k{font-size:1.05rem}
-  .doc-cot .dc-rows li:last-child:nth-child(odd),.doc-portal .dc-rows li:last-child:nth-child(odd),.doc-con>:last-child:nth-child(odd),.doc-men li:last-child:nth-child(odd){grid-column:1/-1}
-  .fx,.cn,.doc-reglas li,.in-c,.doc-men li{padding:12px}
+  .fx,.cn,.doc-reglas li,.in-c,.doc-men li{padding:16px}
   .fx-1{grid-column:1/-1!important}
-  .fx-hoy{margin:6px 0 8px;font-size:.8125rem;line-height:1.4}
+  .fx-hoy{margin:6px 0 8px;font-size:0.9375rem;line-height:1.5}
   .fx-1 .fx-hoy{font-size:1.05rem}
-  .fx-ok{padding-top:8px;font-size:.8125rem;gap:6px}
+  .fx-ok{padding-top:8px;font-size:0.9375rem;gap:6px}
   .fx-ok::before{width:16px;height:16px}
   .cn{gap:5px;grid-template-columns:minmax(0,1fr)}
   .cn .st{justify-self:start;grid-row:2}
   .cn p{grid-row:3}
   .doc-con>*,.doc-fix>*,.doc-reglas>*,.dc-rows>*,.doc-men li{min-width:0}
-  .cn b{font-size:.95rem}
-  .cn p{font-size:.75rem;line-height:1.4}
-  .cn .st{font-size:.6875rem;padding:3px 7px}
-  .doc-reglas li{gap:3px;font-size:.75rem;line-height:1.4}
-  .doc-reglas li::before{width:24px;height:24px;margin-bottom:4px;font-size:.75rem}
-  .doc-reglas b,.doc-men b{font-size:.84rem}
-  .doc-men li{font-size:.75rem;line-height:1.4}
+  .cn b{font-size:0.95rem}
+  .cn p{font-size:0.875rem;line-height:1.5}
+  .cn .st{font-size:0.875rem;padding:3px 7px}
+  .doc-reglas li{gap:3px;font-size:0.875rem;line-height:1.5}
+  .doc-reglas li::before{width:24px;height:24px;margin-bottom:4px;font-size:0.875rem}
+  .doc-reglas b,.doc-men b{font-size:0.9375rem}
+  .doc-men li{font-size:0.875rem;line-height:1.5}
   .doc-inc{gap:10px;margin-top:18px}
   .in-c h3{margin-bottom:8px;font-size:1rem}
-  .in-c p{font-size:.8125rem;line-height:1.45}
+  .in-c p{font-size:0.9375rem;line-height:1.5}
   .doc-men{margin-top:24px;padding-top:24px;gap:10px}
   .doc-secs ol{margin-top:10px}
-  .doc-secs li{padding:9px 0 9px 34px;font-size:.8125rem;line-height:1.45}
-  .doc-secs li::before{top:9px;width:24px;height:24px;font-size:.75rem}
-  .ds-q{font-size:.9rem}
+  .doc-secs li{padding:9px 0 9px 34px;font-size:0.9375rem;line-height:1.5}
+  .doc-secs li::before{top:9px;width:24px;height:24px;font-size:0.875rem}
+  .ds-q{font-size:1rem}
   .doc-mini{min-height:300px}
   .dm-tx{padding:16px}
   .dm-h{font-size:1.3rem}
-  .dm-l{margin-top:8px;font-size:.75rem}
+  .dm-l{margin-top:8px;font-size:0.875rem}
   .dm-b{margin-top:12px}
-  .dm-b .btn{height:36px;padding:0 12px;font-size:.75rem}
+  .dm-b .btn{height:36px;padding:0 12px;font-size:0.875rem}
   .doc-tabs button{padding:8px 10px}
   .stats .stats-in{padding:16px 0}
   .stats-in{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}
   .stat b{font-size:1.6rem}
-  .stat span{font-size:.75rem;line-height:1.3}
+  .stat span{font-size:0.875rem;line-height:1.5}
   .hb{grid-template-columns:1fr 1fr!important;gap:8px!important;margin-top:20px!important}
   .hb li{padding:10px 12px!important}
+  .hb span,.ph-top span,.doc-int{font-size:.875rem!important}
   .hb strong{font-size:1rem!important}
   .doc-ruta li{padding-bottom:12px}
-  .doc-ruta .dr-n{width:36px;height:36px;font-size:.875rem}
+  .doc-ruta .dr-n{width:36px;height:36px;font-size:1rem}
   .doc-ruta li{grid-template-columns:36px 1fr}
   .doc-ruta li:not(:last-child)::after{left:17px;top:40px}
   .doc-ruta b{padding-top:7px}
   .doc-glos .vcard{padding:16px;flex-basis:min(70vw,260px)}
   .dc-aa{padding:10px 14px;gap:12px}
   .dc-aa p{font-size:3rem;width:64px}
-  .ph-bub{font-size:.8125rem}
+  .ph-bub{font-size:0.9375rem}
   .doc-msg-in{gap:20px}
+}
+
+/* Celular: cada parte cerrada con su título; se abre la que se toca */
+.doc-ab{display:none}
+.doc-parte{display:contents}
+@media (max-width:760px){
+  .doc-parte{display:block}
+  body{overflow-x:hidden;overflow-x:clip}
+  main :is(p,li,b,span){overflow-wrap:anywhere}main :is(h1,h2,h3) span,.btn{overflow-wrap:normal}
+  .doc-ab{display:flex;align-items:center;gap:14px;width:100%;min-height:76px;padding:14px 20px;border:0;border-bottom:1px solid var(--border);background:#fff;font:inherit;text-align:left;color:var(--primary);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .doc-ab span{flex:1;min-width:0}
+  .doc-ab b{display:block;font:800 1.125rem/1.3 var(--fh);letter-spacing:-.02em}
+  .doc-ab small{display:block;margin-top:2px;font-size:.9375rem;line-height:1.4;color:var(--text-2)}
+  .doc-ab i{flex:none;width:34px;height:34px;border-radius:50%;background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23062B55' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/16px no-repeat;transition:transform .3s var(--ease),background-color .3s}
+  .doc-ab[aria-expanded=true]{position:sticky;top:64px;z-index:20;min-height:60px}
+  .doc-ab[aria-expanded=true] small{display:none}
+  .doc-ab[aria-expanded=true] i{transform:rotate(45deg);background-color:var(--accent)}
+  .doc-ab:focus-visible{outline:3px solid var(--primary-light);outline-offset:-3px}
+  .plegable:not(.abierta){display:none!important}
+  .plegable .eyebrow{display:none}
+  .plegable .reveal{opacity:1;transform:none}
 }
 </style></head><body><div class="progress" aria-hidden="true"><span></span></div>
 <header class="nav" id="nav">
@@ -2933,6 +2990,44 @@ Con una respuesta corta en cada una nos basta.</pre></div>
   $$('.reveal').forEach((el, k) => { el.style.setProperty('--rd', (k % 3) * 90 + 'ms'); io.observe(el); });
   $$('.split, .clip-in, .tcard').forEach(el => io.observe(el));
   requestAnimationFrame(() => $('.hero-copy .split')?.classList.add('in'));
+
+  /* Celular: cada parte queda cerrada con su título; se abre de a una */
+  const partes = {
+    esencial: ['Qué es CS Travel', 'En dos minutos'],
+    documentos: ['Los cuatro documentos', 'Qué sirve de cada uno'],
+    palabras: ['Las palabras de Andrés', 'Explicadas en fácil'],
+    marca: ['La marca en la web', 'Color, letra, logo y voz'],
+    sara: ['Para Sara', 'Las tres páginas y lo nuevo que pidió Andrés'],
+    mateo: ['Para Mateo', 'Lo urgente, las conexiones y el portal'],
+    andres: ['Lo que no cuadra', 'Donde los documentos se contradicen'],
+    mensaje: ['Mensaje para Andrés', 'Siete preguntas para copiar'],
+    cotizacion: ['La cotización', 'Qué entra y qué se cobra aparte'],
+    orden: ['En qué orden vamos', 'Siete pasos']
+  };
+  const chico = matchMedia('(max-width:760px)'), botones = {};
+  const abrir = (id, si) => Object.entries(botones).forEach(([k, b]) => {
+    const on = k === id && si;
+    b.setAttribute('aria-expanded', on); $('#' + k).classList.toggle('abierta', on);
+  });
+  const llevar = id => scrollTo({ top: botones[id].parentElement.getBoundingClientRect().top + scrollY - 64, behavior: 'instant' });
+  Object.entries(partes).forEach(([id, [titulo, nota]]) => {
+    const s = $('#' + id), b = document.createElement('button');
+    b.type = 'button'; b.className = 'doc-ab'; b.setAttribute('aria-expanded', false); b.setAttribute('aria-controls', id);
+    b.innerHTML = `<span><b>${titulo}</b><small>${nota}</small></span><i aria-hidden="true"></i>`;
+    const caja = document.createElement('div'); caja.className = 'doc-parte'; s.before(caja); caja.append(b, s); s.classList.add('plegable'); botones[id] = b;
+    b.addEventListener('click', () => { const si = b.getAttribute('aria-expanded') !== 'true'; abrir(id, si); if (si) llevar(id); });
+  });
+  // los enlaces de adentro abren la parte a la que van
+  const ir = hash => {
+    const d = hash.length > 1 && document.getElementById(hash.slice(1)), p = d && d.closest('.plegable');
+    if (!p || !chico.matches) return false;
+    abrir(p.id, true);
+    if (d === p) llevar(p.id); else d.scrollIntoView({ behavior: 'instant' });
+    return true;
+  };
+  document.addEventListener('click', e => { const a = e.target.closest('a[href^="#"]'); if (a && ir(a.hash)) { e.preventDefault(); history.replaceState(null, '', a.hash); } });
+  addEventListener('hashchange', () => ir(location.hash));
+  addEventListener('load', () => ir(location.hash));
 
   /* Menú: transparente sobre la foto, barra de avance y sección actual */
   const nav = $('#nav'), hero = $('.hero-top'), bar = $('.progress'), burger = $('.burger');
